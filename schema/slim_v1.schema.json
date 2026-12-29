@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ankurgupta10/sastranidhi/main/schema/slim_v1.schema.json",
+  "title": "Sastranidhi slim_v1 Book Schema",
+  "description": "Canonical JSON schema for Sastranidhi multilingual scripture files (2-level and 3-level hierarchies).",
+  "type": "object",
+  "required": ["_metadata", "chapter", "verse"],
+  "additionalProperties": false,
+  "properties": {
+    "_metadata": {
+      "type": "object",
+      "required": [
+        "book",
+        "title",
+        "schema",
+        "source_lang",
+        "language_code",
+        "language_name",
+        "sloka_mode",
+        "translator_backend",
+        "counts"
+      ],
+      "properties": {
+        "book": {
+          "type": "string",
+          "enum": ["bg", "sb", "cc", "vr", "mb"],
+          "description": "Short book identifier."
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable title of the scripture."
+        },
+        "schema": {
+          "type": "string",
+          "const": "slim_v1"
+        },
+        "phase": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "wordmeaning_included": {
+          "type": "boolean"
+        },
+        "purports_included": {
+          "type": "boolean"
+        },
+        "included_mahatmya": {
+          "type": "boolean"
+        },
+        "source_lang": {
+          "type": "string",
+          "description": "ISO code of the source language used for translation (e.g. 'hi' or 'en')."
+        },
+        "source_lang_name": {
+          "type": "string"
+        },
+        "language_code": {
+          "type": "string",
+          "description": "Target ISO language code (e.g. 'en', 'bn', 'es')."
+        },
+        "language_name": {
+          "type": "string"
+        },
+        "language_native": {
+          "type": "string"
+        },
+        "sloka_mode": {
+          "type": "string",
+          "enum": ["indic", "cyrillic", "iast", "original"],
+          "description": "Script representation used in the 'verse' field."
+        },
+        "translator_backend": {
+          "type": "string",
+          "description": "Model/pipeline backend used to generate translations."
+        },
+        "counts": {
+          "type": "object",
+          "required": ["chapter", "verse"],
+          "properties": {
+            "canto": { "type": "integer", "minimum": 0 },
+            "chapter": { "type": "integer", "minimum": 1 },
+            "verse": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "generated_at": {
+          "type": "string",
+          "description": "ISO-8601 timestamp when the file was generated."
+        },
+        "wordmeaning_updated_at": {
+          "type": "string",
+          "description": "ISO-8601 timestamp when word meanings were updated."
+        }
+      }
+    },
+    "canto": {
+      "type": "array",
+      "description": "Present in 3-level scriptures (bhagavatam, chaitanyam, mahabharatam, ramayanam).",
+      "items": {
+        "type": "object",
+        "required": ["id", "cantono", "cantoname", "chaptercount", "versecount"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "cantono": { "type": "string" },
+          "cantoname": { "type": "string" },
+          "chaptercount": { "type": "string" },
+          "versecount": { "type": "string" }
+        }
+      }
+    },
+    "chapter": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "chapterno", "chaptername", "versecount"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "cantono": {
+            "type": "string",
+            "description": "Parent canto/kanda/parva number (present in 3-level books)."
+          },
+          "chapterno": { "type": "string" },
+          "chaptername": { "type": "string" },
+          "versecount": { "type": "string" }
+        }
+      }
+    },
+    "verse": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "chapterno", "verseno", "indexno", "verse", "translation"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "cantono": {
+            "type": "string",
+            "description": "Parent canto/kanda/parva number (present in 3-level books)."
+          },
+          "chapterno": { "type": "string" },
+          "verseno": { "type": "string" },
+          "indexno": { "type": "string" },
+          "verse": {
+            "type": "string",
+            "description": "Sanskrit verse in the script specified by _metadata.sloka_mode."
+          },
+          "wordmeaning": {
+            "type": "string",
+            "description": "Word-by-word meaning (may be empty if not included)."
+          },
+          "translation": {
+            "type": "string",
+            "description": "Translated verse meaning in the target language."
+          },
+          "purport": {
+            "type": "string"
+          },
+          "chaptercomplete": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
