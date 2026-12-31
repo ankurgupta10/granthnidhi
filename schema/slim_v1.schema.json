@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ankurgupta10/granthnidhi/main/schema/slim_v1.schema.json",
-  "title": "Granthnidhi slim_v1 Book Schema",
-  "description": "Canonical JSON schema for Granthnidhi multilingual scripture files (2-level and 3-level hierarchies).",
+  "$id": "https://raw.githubusercontent.com/ankurgupta10/granthanidhi/main/schema/slim_v1.schema.json",
+  "title": "Granthanidhi slim_v1 Book Schema",
+  "description": "Canonical JSON schema for Granthanidhi multilingual scripture files (2-level and 3-level hierarchies).",
   "type": "object",
   "required": ["_metadata", "chapter", "verse"],
   "additionalProperties": false,
