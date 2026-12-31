@@ -1,6 +1,7 @@
 .checkpoints/
 *.jsonl
 dist/
+official_data/
 __pycache__/
 *.py[cod]
 .venv/
