@@ -1,6 +1,6 @@
-# Granthanidhi — Open Multilingual Hindu Scripture Dataset
+# Granthnidhi — Open Multilingual Hindu Scripture Dataset
 
-**Granthanidhi** is a free, open-access, structured JSON dataset of five foundational Hindu scriptures, featuring **script-accurate Sanskrit *śloka* transliterations**, **word-by-word meanings**, and **translations** across Indian and global languages.
+**Granthnidhi** is a free, open-access, structured JSON dataset of five foundational Hindu scriptures, featuring **script-accurate Sanskrit *śloka* transliterations**, **word-by-word meanings**, and **translations** across Indian and global languages.
 
 ---
 
@@ -52,7 +52,7 @@ A key design decision in this dataset is **using Hindi (`hi`) as the source lang
 ## Repository Structure
 
 ```text
-granthanidhi/
+granthnidhi/
 ├── book/
 │   ├── bhagavadgita/       # 34 language JSON files (bg_<lang>.json)
 │   ├── bhagavatam/         # 13 language JSON files (sb_<lang>.json)

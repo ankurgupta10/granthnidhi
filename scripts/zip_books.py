@@ -78,7 +78,7 @@ def zip_book_bundle(book: str, out_zip: Path, overwrite: bool) -> tuple[int, int
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Create .zip archives for Granthanidhi JSON files."
+        description="Create .zip archives for Granthnidhi JSON files."
     )
     parser.add_argument(
         "--books",
